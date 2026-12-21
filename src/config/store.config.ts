@@ -1,4 +1,4 @@
-/**
+﻿/**
  * ============================================================
  *  MISPRINT. — STORE SETTINGS
  *  Everything the owner may want to change lives in this file.
@@ -10,7 +10,10 @@ export const storeConfig = {
   // ---------- BRAND ----------
   brandName: "MISPRINT.",
   tagline: "PRINTED ON PURPOSE",
-  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
+  // Live address (used for share previews). Set NEXT_PUBLIC_SITE_URL to override, e.g. when you add your own domain.
+  siteUrl:
+    process.env.NEXT_PUBLIC_SITE_URL ||
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000"),
 
   // ---------- CONTACT & SOCIAL ----------
   instagramHandle: "wearmisprint", // without the @
@@ -125,3 +128,4 @@ export const governorates: { name: string; zone: keyof typeof storeConfig.shippi
   { name: "North Sinai", zone: "Red Sea / Sinai" },
   { name: "South Sinai", zone: "Red Sea / Sinai" },
 ];
+
