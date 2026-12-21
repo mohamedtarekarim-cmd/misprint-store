@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Reveal } from "@/components/ui";
 import { storeConfig } from "@/config/store.config";
 
-export const metadata: Metadata = { title: "Our story", description: "Why MISPRINT.? Clean fronts, loud backs, printed on purpose — born in Egypt." };
+export const metadata: Metadata = { title: "Our story", description: "Why MISPRINT.? Clean fronts, loud backs, printed on purpose — born in Egypt.", alternates: { canonical: "/about" } };
 
 const STANDARDS = [
   { t: "420 GSM cotton fleece", d: "Heavyweight, brushed inside, built to hold its shape wash after wash." },
@@ -64,5 +64,6 @@ export default function AboutPage() {
     </>
   );
 }
+
 
 

@@ -105,7 +105,10 @@ Open http://localhost:3000. Check a production build any time with `npm run buil
 | Name | Value |
 | --- | --- |
 | `NEXT_PUBLIC_ORDER_WEBHOOK_URL` | your Google Sheets / Formspree / Discord webhook URL |
-| `NEXT_PUBLIC_SITE_URL` | your live address, e.g. `https://misprint.store` (used for share previews) |
+| `NEXT_PUBLIC_SITE_URL` | your live address, e.g. `https://misprint.store` (used for share previews, sitemap, canonical links) |
+| `NEXT_PUBLIC_GSC_VERIFICATION` | Google Search Console HTML-tag code (only the `content="…"` value) |
+
+SEO is automatic: `/robots.txt` and `/sitemap.xml` are generated from `src/app/robots.ts` and `src/app/sitemap.ts` (new hoodies you add to `products.ts` appear in the sitemap by themselves).
 
 **Photo folders:** `public/images/products/` (per colour + view), `public/images/hero/` (`hero-primary.jpg`), `public/images/lookbook/`.
 

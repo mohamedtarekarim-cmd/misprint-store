@@ -6,6 +6,7 @@ import { MetaRule } from "@/components/ui";
 export const metadata: Metadata = {
   title: "Shop Drop 01",
   description: "All MISPRINT. hoodies — clean front, loud back. Filter by vibe, colour and price.",
+  alternates: { canonical: "/shop" },
 };
 
 export default function ShopPage() {
@@ -19,5 +20,6 @@ export default function ShopPage() {
     </div>
   );
 }
+
 
 

@@ -2,7 +2,11 @@
 import { FitFinder } from "@/components/SizeGuide";
 import { MetaRule } from "@/components/ui";
 
-export const metadata: Metadata = { title: "Size guide & fit finder" };
+export const metadata: Metadata = {
+  title: "Size guide & fit finder",
+  description: "Find your MISPRINT. hoodie size — oversized boxy fit, measurements in cm and a quick fit finder.",
+  alternates: { canonical: "/size-guide" },
+};
 
 export default function SizeGuidePage() {
   return (
@@ -14,5 +18,6 @@ export default function SizeGuidePage() {
     </div>
   );
 }
+
 
 

@@ -1,4 +1,5 @@
-﻿import Link from "next/link";
+﻿import type { Metadata } from "next";
+import Link from "next/link";
 import { Suspense } from "react";
 import { Hero } from "@/components/Hero";
 import { FrontBackShowcase, Manifesto, TrustStrip, WaitlistBanner } from "@/components/Home";
@@ -6,6 +7,8 @@ import LookbookGrid from "@/components/LookbookGrid";
 import ProductExplorer from "@/components/ProductExplorer";
 import { Marquee, Reveal, SectionHead } from "@/components/ui";
 import { storeConfig } from "@/config/store.config";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export default function Home() {
   return (
@@ -44,4 +47,6 @@ export default function Home() {
     </>
   );
 }
+
+
 

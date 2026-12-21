@@ -6,6 +6,7 @@ import { storeConfig } from "@/config/store.config";
 export const metadata: Metadata = {
   title: "Lookbook",
   description: "Drop 01 campaign — clean fronts, loud backs. Tap a hotspot to shop the hoodie.",
+  alternates: { canonical: "/lookbook" },
 };
 
 export default function LookbookPage() {
@@ -18,6 +19,7 @@ export default function LookbookPage() {
     </div>
   );
 }
+
 
 
 
