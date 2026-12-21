@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { Search } from "lucide-react";
-import { storeConfig } from "@/config/store.config";
+import { storeConfig, acceptedPaymentsText } from "@/config/store.config";
 import { MessageCircle } from "lucide-react";
 import { whatsappLink } from "@/lib/utils";
 import { Accordion, MetaRule } from "./ui";
@@ -17,8 +17,8 @@ const FAQS: { group: string; q: string; a: string }[] = [
   { group: "EXCHANGES", q: "What is the exchange policy?", a: `You have ${storeConfig.exchangeWindowDays} days from delivery to exchange for a different size. Items must be unworn, unwashed and with tags. Message us on WhatsApp with your order ID to start.` },
   { group: "EXCHANGES", q: "What if my hoodie arrives damaged or wrong?", a: "Send us a photo on WhatsApp with your order ID and we’ll make it right with a replacement." },
   { group: "CARE", q: "How do I wash my hoodie?", a: "Turn it inside out, wash cold (30°C) on a gentle cycle, do not bleach, tumble dry low or hang dry. Iron inside-out on low heat, never directly on the print." },
-  { group: "PAYMENT", q: "Which payment methods do you accept?", a: "Cash on delivery (pay the courier), InstaPay and Vodafone Cash. Card payment is coming soon." },
-  { group: "PAYMENT", q: "How does InstaPay / Vodafone Cash work?", a: `Choose it at checkout, transfer the total to the handle or number shown (InstaPay: ${storeConfig.instapayHandle}, Vodafone Cash: ${storeConfig.vodafoneCashNumber}), then send the screenshot on WhatsApp. We confirm once it lands.` },
+  { group: "PAYMENT", q: "Which payment methods do you accept?", a: `${acceptedPaymentsText()}. Card payment is coming soon.` },
+  { group: "PAYMENT", q: "How does InstaPay work?", a: `Choose it at checkout, transfer the total to the handle shown (InstaPay: ${storeConfig.instapayHandle})${storeConfig.payments.vodafoneCash ? `, or to our Vodafone Cash number (${storeConfig.vodafoneCashNumber})` : ""}, then send the screenshot on WhatsApp. We confirm once it lands.` },
   { group: "ORDERS", q: "How do I track my order?", a: "Use the Track page with your order ID (MSPR-XXXX) from the confirmation screen. You can also message us on WhatsApp." },
   { group: "ORDERS", q: "Can I change or cancel my order?", a: "Message us on WhatsApp as soon as possible with your order ID. Once an order is packed we can’t change it, but you can still exchange it." },
   { group: "BRAND", q: "Is “REGERTS” a typo?", a: "Yes. On purpose. That’s the whole idea — Misprint. Printed on purpose." },
@@ -58,5 +58,6 @@ export default function FaqView() {
     </div>
   );
 }
+
 
 

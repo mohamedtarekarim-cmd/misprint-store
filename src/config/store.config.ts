@@ -22,8 +22,8 @@ export const storeConfig = {
   // WhatsApp (Egypt, +20): customers' orders are sent to this number via a wa.me link.
   // Format: country code 20, NO plus sign, NO leading zero, NO spaces.
   // Example: 0100 123 4567  ->  "201001234567"          <-- CHANGE ME
-  whatsappNumber: "201000000000",
-  whatsappDisplay: "+20 100 000 0000", // how the number is shown to customers (any format)
+  whatsappNumber: "201018300375",
+  whatsappDisplay: "+20 101 830 0375", // how the number is shown to customers (any format)
 
   // ---------- CURRENCY ----------
   defaultCurrency: "EGP" as "EGP" | "USD",
@@ -59,10 +59,10 @@ export const storeConfig = {
   payments: {
     cod: true, // Cash on Delivery toggle
     instapay: true,
-    vodafoneCash: true,
+    vodafoneCash: false, // off for now — set true (and fill vodafoneCashNumber below) to offer it
     card: false, // Set to true once Paymob (or another gateway) is wired up
   },
-  instapayHandle: "misprint@instapay", // CHANGE ME — your InstaPay address, shown at checkout with a copy button
+  instapayHandle: "01018300375", // CHANGE ME — your InstaPay address, shown at checkout with a copy button
   vodafoneCashNumber: "010 0000 0000", // CHANGE ME — your Vodafone Cash wallet number, shown at checkout
   codFeeEGP: 0, // optional extra fee (EGP) added to Cash on Delivery orders
 
@@ -94,6 +94,12 @@ export const storeConfig = {
 
   // ---------- EXCHANGES ----------
   exchangeWindowDays: 14,
+};
+
+/** "Cash on delivery, InstaPay" style list of the payment methods that are switched on above. */
+export const acceptedPaymentsText = (): string => {
+  const m = [storeConfig.payments.cod && "Cash on delivery", storeConfig.payments.instapay && "InstaPay", storeConfig.payments.vodafoneCash && "Vodafone Cash"].filter(Boolean) as string[];
+  return m.length > 1 ? `${m.slice(0, -1).join(", ")} and ${m[m.length - 1]}` : m[0] ?? "";
 };
 
 export type Currency = "EGP" | "USD";
@@ -128,4 +134,5 @@ export const governorates: { name: string; zone: keyof typeof storeConfig.shippi
   { name: "North Sinai", zone: "Red Sea / Sinai" },
   { name: "South Sinai", zone: "Red Sea / Sinai" },
 ];
+
 

@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { Heart, Maximize2 } from "lucide-react";
-import { storeConfig } from "@/config/store.config";
+import { storeConfig, acceptedPaymentsText } from "@/config/store.config";
 import { products } from "@/data/products";
 import type { Product, SizeKey, View } from "@/lib/types";
 import { SIZES } from "@/lib/types";
@@ -84,7 +84,7 @@ export default function ProductView({ product }: { product: Product }) {
     { q: "Fabric & Fit", a: <p>{product.gsm}. {product.fit} cut with a dropped shoulder, boxy body and ribbed cuffs and hem. Between sizes or want it closer? Size down. See the size guide above for flat measurements.</p> },
     { q: "Print Specs", a: <p>Back statement printed large in {color.inkLabel.toLowerCase()} using DTF transfer. The front is left completely clean apart from the small 7 cm left-chest MISPRINT. mark with micro “PRINTED ON PURPOSE”. Exact print method may vary by drop.</p> },
     { q: "Wash & Care", a: <p>Turn inside out. Machine wash cold (30°C), gentle cycle. Do not bleach. Tumble dry low or hang dry. Iron inside-out on low heat, never directly on the print.</p> },
-    { q: "Shipping & Returns in Egypt", a: <p>We ship to every governorate — Cairo/Giza usually 1–2 days, other areas 2–6 days. Free shipping over {storeConfig.freeShippingThresholdEGP.toLocaleString()} EGP. Cash on delivery, InstaPay and Vodafone Cash accepted. Not the right size? Exchange within {storeConfig.exchangeWindowDays} days, unworn with tags. <Link href="/faq" className="underline">Read the FAQ</Link>.</p> },
+    { q: "Shipping & Returns in Egypt", a: <p>We ship to every governorate — Cairo/Giza usually 1–2 days, other areas 2–6 days. Free shipping over {storeConfig.freeShippingThresholdEGP.toLocaleString()} EGP. {acceptedPaymentsText()} accepted. Not the right size? Exchange within {storeConfig.exchangeWindowDays} days, unworn with tags. <Link href="/faq" className="underline">Read the FAQ</Link>.</p> },
   ];
 
   return (
@@ -258,4 +258,6 @@ export default function ProductView({ product }: { product: Product }) {
     </>
   );
 }
+
+
 
